@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Contract Intelligence API",
+    "description": "Production-grade contract analysis API with field extraction, RAG Q&A, and risk auditing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/healthz",
+          "host": ["{{base_url}}"],
+          "path": ["healthz"]
+        }
+      }
+    },
+    {
+      "name": "Get Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/metrics",
+          "host": ["{{base_url}}"],
+          "path": ["metrics"]
+        }
+      }
+    },
+    {
+      "name": "Ingest Documents",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "files",
+              "type": "file",
+              "src": "sample_contracts/sample_nda.pdf"
+            },
+            {
+              "key": "files",
+              "type": "file",
+              "src": "sample_contracts/sample_msa.pdf"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/ingest",
+          "host": ["{{base_url}}"],
+          "path": ["ingest"]
+        }
+      }
+    },
+    {
+      "name": "Extract Fields",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/extract?document_id={{document_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["extract"],
+          "query": [
+            {
+              "key": "document_id",
+              "value": "{{document_id}}"
+            },
+            {
+              "key": "webhook_url",
+              "value": "https://webhook.site/YOUR_WEBHOOK_ID",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ask Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is the governing law?\",\n  \"document_ids\": [\"{{document_id}}\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/ask",
+          "host": ["{{base_url}}"],
+          "path": ["ask"]
+        }
+      }
+    },
+    {
+      "name": "Ask Question (Stream)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/ask/stream?question=What are the payment terms?&document_ids={{document_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["ask", "stream"],
+          "query": [
+            {
+              "key": "question",
+              "value": "What are the payment terms?"
+            },
+            {
+              "key": "document_ids",
+              "value": "{{document_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Audit Document",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/audit?document_id={{document_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["audit"],
+          "query": [
+            {
+              "key": "document_id",
+              "value": "{{document_id}}"
+            },
+            {
+              "key": "webhook_url",
+              "value": "https://webhook.site/YOUR_WEBHOOK_ID",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "document_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

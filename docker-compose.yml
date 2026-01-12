@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: contract-intelligence-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./sample_contracts:/app/sample_contracts:ro
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+      - DATA_DIR=/app/data
+      - UPLOAD_DIR=/app/data/uploads
+      - DB_PATH=/app/data/contracts.db
+      - CHROMA_PATH=/app/data/chroma
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
